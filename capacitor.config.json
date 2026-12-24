@@ -1,1 +1,11 @@
-{ "appId": "com.sortir.keuangan", "appName": "Sortir Keuangan", "webDir": "www" }
+{
+  "appId": "com.sortir.keuangan",
+  "appName": "Sortir Keuangan",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_sortir",
+      "iconColor": "#0F6B4F"
+    }
+  }
+}

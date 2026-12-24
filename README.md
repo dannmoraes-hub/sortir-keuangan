@@ -7,4 +7,4 @@
 4. Setelah centang hijau, buka run tersebut, unduh artifact `sortir-keuangan-apk`, ekstrak, install APK-nya.
 
 Simpan `KUNCI_RAHASIA.txt` baik-baik dan JANGAN di-upload ke repo.
-Ikon masih bawaan Capacitor. APK ini versi debug untuk pemakaian pribadi, bukan untuk Play Store.
+Ikon dan layar pembuka ada di folder `resources/` (ikut diupload). APK ini versi debug untuk pemakaian pribadi, bukan untuk Play Store.
