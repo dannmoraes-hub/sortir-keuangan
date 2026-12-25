@@ -1,0 +1,32 @@
+name: Build APK Demo
+on:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: node --test tests/reminder.test.js
+      - run: node scripts/buat-demo.js .
+      - run: npm install
+      - run: mkdir -p www/fonts && cp node_modules/@fontsource/outfit/files/outfit-latin-{400,500,600,700}-normal.woff2 www/fonts/
+      - name: Pasang kunci tanda tangan
+        env:
+          KEY: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEY" || { echo "Secret KEYSTORE_BASE64 belum diisi"; exit 1; }
+          mkdir -p ~/.android
+          echo "$KEY" | base64 -d > ~/.android/debug.keystore
+      - run: npx cap add android && npx cap sync android
+      - run: rm -rf resources/android/res/mipmap-anydpi-v26 && cp -r resources/android/res/. android/app/src/main/res/
+      # data pengguna demo tidak boleh bisa diintip lewat USB debugging
+      - run: printf '\nandroid { buildTypes { debug { debuggable false } } }\n' >> android/app/build.gradle
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sortir-demo-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
